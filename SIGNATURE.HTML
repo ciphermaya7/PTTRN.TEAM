@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>التوقيع الديناميكي</title>
+  <style>
+    :root {
+      --green-primary: #009879;
+      --green-dark: #007a5a;
+      --gray-light: #f9f9f9;
+      --text-dark: #222;
+    }
+    body {
+      background: var(--gray-light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      margin: 0;
+      padding: 20px;
+    }
+    #logo {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 80px;
+      height: auto;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    .box {
+      background: white;
+      width: 420px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+    canvas {
+      border: 2px solid var(--green-primary);
+      border-radius: 8px;
+      background: white;
+      cursor: crosshair;
+      display: block;
+      margin: 0 auto 15px auto;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--green-primary);
+      border: none;
+      border-radius: 7px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      margin-bottom: 10px;
+    }
+    button:hover {
+      background-color: var(--green-dark);
+    }
+    #clearBtn {
+      background-color: #cc0000;
+      margin-bottom: 0;
+    }
+    #clearBtn:hover {
+      background-color: #aa0000;
+    }
+    #result {
+      font-size: 18px;
+      min-height: 50px;
+      color: #333;
+      margin-top: 10px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    @media (max-width: 440px) {
+      .box {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="logo pttrn.png" alt="Logo PTTRN" id="logo" />
+  <div class="box">
+    <h2>الرجاء التوقيع للتحقق</h2>
+    <canvas id="sign" width="350" height="180"></canvas>
+    <button onclick="check()">تحقق من التوقيع</button>
+    <button id="clearBtn" onclick="clearCanvas()">مسح التوقيع</button>
+    <p id="result"></p>
+  </div>
+  <script>
+    let canvas = document.getElementById("sign");
+    let ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    canvas.addEventListener("mousedown", () => (drawing = true));
+    canvas.addEventListener("mouseup", () => (drawing = false));
+    canvas.addEventListener("mouseout", () => (drawing = false));
+    canvas.addEventListener("mousemove", draw);
+
+    function draw(e) {
+      if (!drawing) return;
+      ctx.fillStyle = "#000";
+      ctx.beginPath();
+      ctx.arc(e.offsetX, e.offsetY, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById("result").textContent = "";
+    }
+
+    function check() {
+      let percent = Math.floor(Math.random() * 100);
+      let msg = "";
+
+      if (percent >= 80) {
+        msg = `نسبة التطابق ${percent}% ✔️\nتم التحقق.. جاري تسجيل الدخول`;
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 2500);
+      } else if (percent >= 50 && percent < 80) {
+        msg = `نسبة التطابق ${percent}% ⚠️\nالرجاء إعادة التوقيع.\nتم إرسال اتصال تحقق لهويتك`;
+      } else {
+        msg = `نسبة التطابق ${percent}% ❌\nتم منع الدخول وإرسال تنبيه إلى صاحب الحساب`;
+      }
+
+      document.getElementById("result").textContent = msg;
+    }
+  </script>
+</body>
+</html>

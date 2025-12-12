@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>التحقق السلوكي</title>
+  <style>
+    :root {
+      --green-primary: #009879;
+      --green-dark: #007a5a;
+      --gray-light: #f9f9f9;
+      --text-dark: #222;
+    }
+    body {
+      background: var(--gray-light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin: 0;
+      padding: 0;
+    }
+    #logo {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 80px;
+      height: auto;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    .box {
+      background: white;
+      width: 400px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+    p {
+      margin-bottom: 25px;
+      font-size: 18px;
+      color: #444;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--green-primary);
+      border: none;
+      border-radius: 7px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: var(--green-dark);
+    }
+    @media (max-width: 420px) {
+      .box {
+        width: 95%;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="logo pttrn.png" alt="Logo PTTRN" id="logo" />
+  <div class="box">
+    <h2>تم رصد اختلاف سلوكي بسيط</h2>
+    <p>نحتاج التحقق عبر التوقيع الديناميكي لضمان أنك صاحب الحساب.</p>
+    <button onclick="next()">الانتقال للتوقيع الديناميكي</button>
+  </div>
+  <script>
+    function next() {
+      window.location.href = 'signature.html';
+    }
+  </script>
+</body>
+</html>

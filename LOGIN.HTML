@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل الدخول - محاكاة أبشر</title>
+  <style>
+    :root {
+      --green-primary: #009879;
+      --green-dark: #007a5a;
+      --gray-light: #f9f9f9;
+      --gray-medium: #ccc;
+      --text-dark: #222;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--gray-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+    #logo {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 80px;
+      height: auto;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    .container {
+      background: white;
+      width: 380px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px 35px;
+      text-align: center;
+    }
+    h2 {
+      color: var(--text-dark);
+      margin-bottom: 25px;
+    }
+    input {
+      width: 90%;
+      padding: 14px 15px;
+      margin-bottom: 18px;
+      border: 1.8px solid var(--gray-medium);
+      border-radius: 7px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      text-align: right;
+    }
+    input:focus {
+      border-color: var(--green-primary);
+      box-shadow: 0 0 8px var(--green-primary);
+    }
+    button {
+      width: 90%;
+      padding: 14px;
+      background-color: var(--green-primary);
+      border: none;
+      border-radius: 7px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: var(--green-dark);
+    }
+    @media (max-width: 400px) {
+      .container {
+        width: 95%;
+        padding: 25px 20px;
+      }
+      input, button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="logo pttrn.png" alt="Logo PTTRN" id="logo" />
+  <div class="container">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" placeholder="رقم الهوية" id="idNumber" />
+    <input type="password" placeholder="كلمة المرور" id="password" />
+    <button onclick="login()">تسجيل الدخول</button>
+  </div>
+  <script>
+    function login() {
+      const idNum = document.getElementById('idNumber').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if (idNum === '' || pass === '') {
+        alert('يرجى تعبئة جميع الحقول');
+        return;
+      }
+      window.location.href = 'behavior-check.html';
+    }
+  </script>
+</body>
+</html>

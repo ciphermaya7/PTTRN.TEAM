@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة التحكم - PTTRN</title>
+  <style>
+    :root {
+      --green-primary: #009879;
+      --gray-light: #f9f9f9;
+      --text-dark: #222;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--gray-light);
+      color: var(--text-dark);
+      min-height: 100vh;
+      position: relative;
+    }
+    #logo {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 80px;
+      height: auto;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    header {
+      background: var(--green-primary);
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      color: var(--green-primary);
+      margin-bottom: 25px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .info-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+    }
+  </style>
+</head>
+<body>
+  <img src="logo pttrn.png" alt="Logo PTTRN" id="logo" />
+  <header>PTTRN</header>
+  <main>
+    <h2>مرحبًا بك في لوحة التحكم</h2>
+    <div class="info-box">
+      <p>هذا نموذج مبسط لصفحة بعد تسجيل الدخول.</p>
+      <p>يمكنك عرض حالة التحقق، التنبيهات الأمنية، وتفاصيل المستخدم هنا.</p>
+    </div>
+  </main>
+</body>
+</html>
